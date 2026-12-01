@@ -1,1 +1,154 @@
-[]
+[
+  {
+    "id": 9,
+    "section": "Network & Infrastructure Security",
+    "tldr": "Medical devices and clinical systems must be separated from guest and office networks.",
+    "standard": "ISO 27001:2022 A.8.22 | NIST CSF 2.0 PR.IR-01 | HIPAA §164.308(a)(1)(ii)(B)",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Risk management (Required).  Implement security measures sufficient to reduce risks and vulnerabilities to a reasonable and appropriate level to comply with § 164.306(a).",
+    "question": "Are medical devices and clinical systems on separate network segments from guest Wi-Fi and general office computers?",
+    "actions": [
+      "Request the network diagram and confirm clinical, office, guest, and medical device networks are separate segments (VLANs)",
+      "Review firewall rules between segments and confirm default behavior is deny",
+      "Test from a guest Wi-Fi device that clinical systems cannot be reached",
+      "Enhancement: place legacy medical devices that cannot be patched in a restricted segment"
+    ],
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "A flat network lets malware from one infected laptop or guest device spread to infusion pumps, imaging systems, and the EHR."
+  },
+  {
+    "id": 10,
+    "section": "Network & Infrastructure Security",
+    "tldr": "Firewall rules must be reviewed regularly and network traffic monitored for threats.",
+    "standard": "ISO 27001:2022 A.8.20, A.8.16 | NIST CSF 2.0 DE.CM-01",
+    "link": "https://www.nist.gov/cyberframework",
+    "quote": "Networks and network services are monitored to find potentially adverse events",
+    "question": "How often are firewall rules reviewed, and is network traffic monitored for suspicious activity?",
+    "actions": [
+      "Ask for the date and record of the last firewall rule review",
+      "Check for old or overly broad rules (e.g. any-to-any) and rules with no owner",
+      "Confirm an intrusion detection or monitoring tool exists and that alerts go to a named person",
+      "Verify firewall and router configuration changes require approval and are logged"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Outdated firewall rules accumulate silently and create open doors that attackers scan for, while unmonitored networks hide intrusions for months."
+  },
+  {
+    "id": 11,
+    "section": "Network & Infrastructure Security",
+    "tldr": "Wi-Fi must be encrypted and separated for staff, guests, and devices.",
+    "standard": "ISO 27001:2022 A.8.20 | HIPAA §164.312(e)(1)",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.",
+    "question": "Is wireless access encrypted, and are staff, guest, and medical device Wi-Fi networks separate?",
+    "actions": [
+      "Confirm staff Wi-Fi uses WPA2-Enterprise or WPA3 with individual credentials, not one shared password",
+      "Verify guest Wi-Fi is isolated and cannot reach internal systems",
+      "Scan for unauthorized access points inside the facility",
+      "Enhancement: change shared Wi-Fi passwords when staff leave"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Weak or shared Wi-Fi lets anyone nearby capture traffic or join the internal network, and hospitals have many visitors and devices."
+  },
+  {
+    "id": 12,
+    "section": "Network & Infrastructure Security",
+    "tldr": "Remote access (including vendor access) must be secured and monitored.",
+    "standard": "HIPAA §164.312(e)(1) | ISO 27001:2022 A.6.7",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement technical security measures to guard against unauthorized access to electronic protected health information that is being transmitted over an electronic communications network.",
+    "question": "How is remote access (VPN or equivalent) secured and monitored, including access by vendors and support staff?",
+    "actions": [
+      "Review the list of remote access methods and close any that are unused (e.g. open remote desktop ports)",
+      "Confirm all remote sessions require MFA and use encryption",
+      "Verify vendor remote access is time-limited, approved per request, and logged",
+      "Check that remote access logs are reviewed and unusual locations or hours raise alerts"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Exposed remote access and unmanaged vendor connections are among the most common entry points for healthcare ransomware."
+  },
+  {
+    "id": 13,
+    "section": "Asset & Vulnerability Management",
+    "tldr": "Keep a current inventory of hardware, software, and medical devices.",
+    "standard": "ISO 27001:2022 A.5.9 | NIST CSF 2.0 ID.AM-01, ID.AM-02 | HIPAA §164.310(d)(2)(iii)",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.310",
+    "quote": "Maintain a record of the movements of hardware and electronic media and any person responsible therefore.",
+    "question": "Is there a current inventory of all hardware, software, and medical devices that store or process patient data?",
+    "actions": [
+      "Request the asset inventory and check it includes owner, location, and software version for each item",
+      "Pick 5 devices on the floor and confirm each appears in the inventory",
+      "Confirm the inventory includes networked medical devices and cloud services",
+      "Verify the inventory is updated when devices are bought, moved, or retired"
+    ],
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "You cannot protect, patch, or recover systems you do not know exist, and forgotten devices are a common weak point."
+  },
+  {
+    "id": 14,
+    "section": "Asset & Vulnerability Management",
+    "tldr": "An accurate, enterprise-wide risk analysis must be done and documented.",
+    "standard": "HIPAA §164.308(a)(1)(ii)(A) | NIST SP 800-66 Rev. 2",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality, integrity, and availability of electronic protected health information held by the covered entity or business associate.",
+    "question": "When was the last organization-wide security risk analysis done, and is it documented?",
+    "actions": [
+      "Request the latest written risk analysis report and check its date",
+      "Confirm it covers all systems, locations, and devices that hold ePHI",
+      "Verify identified risks have owners, deadlines, and a risk management plan",
+      "Check the analysis is repeated after major changes (new EHR, new building, merger)"
+    ],
+    "risk": "High",
+    "urgency": "Immediate",
+    "urgencyRank": 1,
+    "justification": "A missing or outdated risk analysis is one of the most frequently cited failures in HHS enforcement actions."
+  },
+  {
+    "id": 15,
+    "section": "Asset & Vulnerability Management",
+    "tldr": "Scan and patch systems regularly, with a plan for devices that cannot be patched.",
+    "standard": "ISO 27001:2022 A.8.8 | NIST CSF 2.0 ID.RA-01, PR.PS-02 | HIPAA §164.308(a)(1)(ii)(B)",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Risk management (Required).  Implement security measures sufficient to reduce risks and vulnerabilities to a reasonable and appropriate level to comply with § 164.306(a).",
+    "question": "How often are systems scanned for vulnerabilities and patched, and what happens to devices that cannot be patched?",
+    "actions": [
+      "Request the patch management policy and the target time for critical patches",
+      "Review the latest vulnerability scan report and check that critical findings are closed or tracked",
+      "Confirm unsupported systems (e.g. old Windows versions) are listed with compensating controls such as isolation",
+      "Enhancement: coordinate patching of medical devices with the manufacturer"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Known unpatched vulnerabilities are exploited quickly, and legacy medical devices often run outdated software for years."
+  },
+  {
+    "id": 16,
+    "section": "Asset & Vulnerability Management",
+    "tldr": "Anti-malware or EDR must protect all endpoints and servers.",
+    "standard": "HIPAA §164.308(a)(5)(ii)(B) | ISO 27001:2022 A.8.7",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Procedures for guarding against, detecting, and reporting malicious software.",
+    "question": "Is anti-malware or EDR installed on all endpoints and servers, and who responds to its alerts?",
+    "actions": [
+      "Compare the EDR console device count with the asset inventory to find unprotected devices",
+      "Confirm definitions and agents update automatically",
+      "Check that alerts are reviewed by a named person or team, with response times",
+      "Enhancement: restrict USB storage use on clinical workstations"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Ransomware that reaches an unprotected endpoint can shut down an entire hospital and delay patient care."
+  }
+]
