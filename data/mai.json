@@ -1,1 +1,162 @@
-[]
+[
+  {
+    "id": 1,
+    "section": "Access Control & Identity Management",
+    "tldr": "Every user of ePHI systems must have a unique ID, with no shared logins.",
+    "standard": "HIPAA §164.312(a)(2)(i) | ISO 27001:2022 A.5.16 | NIST CSF 2.0 PR.AA-01",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Unique user identification (Required). Assign a unique name and/or number for identifying and tracking user identity.",
+    "question": "Does every workforce member have their own unique login for systems that hold ePHI, with no shared or generic accounts?",
+    "actions": [
+      "Export the user list from the EHR, Active Directory, and key clinical systems and look for generic accounts (e.g. nurse1, front-desk, admin)",
+      "Confirm each account maps to exactly one named person",
+      "Check that shared accounts, if any exist, have a documented exception and a replacement plan",
+      "Verify that actions in the EHR audit log can be traced to an individual",
+      "Enhancement: disable or rename default vendor accounts"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Shared logins make it impossible to know who viewed or changed a patient record, which breaks accountability and investigations after a breach."
+  },
+  {
+    "id": 2,
+    "section": "Access Control & Identity Management",
+    "tldr": "Users must be verified before access, and MFA should protect remote, admin, and EHR access.",
+    "standard": "HIPAA §164.312(d) | ISO 27001:2022 A.8.5 | NIST CSF 2.0 PR.AA-03",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement procedures to verify that a person or entity seeking access to electronic protected health information is the one claimed.",
+    "question": "Is multi-factor authentication enforced for remote access, administrator accounts, and EHR access from outside the hospital network?",
+    "actions": [
+      "Confirm MFA is enforced on VPN, remote desktop, EHR portals, and email",
+      "Review the list of accounts exempt from MFA and the reason for each exemption",
+      "Verify administrators use phishing-resistant MFA (authenticator app or hardware key rather than SMS)",
+      "Test a login from outside the network to confirm MFA is actually prompted",
+      "Enhancement: monitor and alert when break-glass accounts are used"
+    ],
+    "risk": "High",
+    "urgency": "Immediate",
+    "urgencyRank": 1,
+    "justification": "Stolen passwords are a common cause of healthcare breaches, and a single compromised remote account can expose thousands of patient records."
+  },
+  {
+    "id": 3,
+    "section": "Access Control & Identity Management",
+    "tldr": "Access to ePHI must be granted by role and limited to what each job needs.",
+    "standard": "HIPAA §164.308(a)(4)(ii)(B) and (C) | ISO 27001:2022 A.5.15, A.5.18 | NIST CSF 2.0 PR.AA-05",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Termination procedures (Addressable).  Implement procedures for terminating access to electronic protected health information when the employment of, or other arrangement with, a workforce member ends or as required by determinations made as specified in paragraph (a)(3)(ii)(B) of this section.",
+    "question": "Is access to patient data assigned by job role and limited to the minimum each role needs?",
+    "actions": [
+      "Request the documented access policy and the role-to-permission matrix for the EHR",
+      "Sample 5 users from different roles (nurse, billing clerk, receptionist) and compare their actual permissions to their role",
+      "Confirm there is a documented approval step before access is granted",
+      "Check that periodic access reviews (e.g. every 6 months) are performed and recorded",
+      "Enhancement: review privileged and administrator accounts every quarter"
+    ],
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Over-broad access lets curious or compromised accounts view records they have no need to see, increasing both privacy violations and breach impact."
+  },
+  {
+    "id": 4,
+    "section": "Access Control & Identity Management",
+    "tldr": "Access must be removed promptly when staff leave or change roles.",
+    "standard": "HIPAA §164.308(a)(3)(ii)(C) | ISO 27001:2022 A.5.18 | NIST CSF 2.0 PR.AA-05",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Termination procedures (Addressable).  Implement procedures for terminating access to electronic protected health information when the employment of, or other arrangement with, a workforce member ends or as required by determinations made as specified in paragraph (a)(3)(ii)(B) of this section.",
+    "question": "How quickly is a person's access removed when they leave the organization or move to a different role?",
+    "actions": [
+      "Obtain the written offboarding procedure and check it includes IT, HR, and department managers",
+      "Compare the last 10 HR termination records against account disable dates",
+      "Run a report of active accounts with no login in 90 days and review them",
+      "Confirm role changes trigger an access review, not only additions",
+      "Enhancement: automate account disabling when HR marks an employee as terminated"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Active accounts of former employees are an easy target for misuse and for attackers, and often go unnoticed for months."
+  },
+  {
+    "id": 5,
+    "section": "Access Control & Identity Management",
+    "tldr": "Clinicians need a documented emergency (break-glass) way to reach ePHI.",
+    "standard": "HIPAA §164.312(a)(2)(ii) | ISO 27001:2022 A.5.15 | NIST CSF 2.0 PR.AA-05",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Emergency access procedure (Required). Establish (and implement as needed) procedures for obtaining necessary electronic protected health information during an emergency.",
+    "question": "Is there a documented emergency access procedure that lets clinicians reach patient data when normal access is unavailable?",
+    "actions": [
+      "Request the written break-glass procedure and the list of who may use it",
+      "Confirm every break-glass use is logged and reviewed by a named person within a set time",
+      "Verify the procedure has been tested in the last 12 months",
+      "Check that emergency accounts have strong, securely stored credentials",
+      "Enhancement: require a short reason to be entered when break-glass access is used"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Strict access controls must not delay emergency care, but unmonitored emergency access can also become a loophole for misuse."
+  },
+  {
+    "id": 6,
+    "section": "Access Control & Identity Management",
+    "tldr": "Clinical workstations must lock or log off automatically after inactivity.",
+    "standard": "HIPAA §164.312(a)(2)(iii) | ISO 27001:2022 A.7.7, A.8.1 | NIST CSF 2.0 PR.AA-03",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Automatic logoff (Addressable). Implement electronic procedures that terminate an electronic session after a predetermined time of inactivity.",
+    "question": "Do workstations and EHR sessions automatically lock or log off after a set period of inactivity?",
+    "actions": [
+      "Check the documented timeout setting for EHR sessions and workstations",
+      "Walk through two clinical areas and verify screens lock after the stated time",
+      "Confirm shared or kiosk workstations in busy areas use shorter timeouts or badge-tap login",
+      "If the timeout is not applied somewhere, check for a written risk-based justification (addressable does not mean optional)",
+      "Enhancement: add privacy screens on workstations facing public areas"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Unattended logged-in screens in busy wards let passersby view or alter patient records under another person's identity."
+  },
+  {
+    "id": 7,
+    "section": "Access Control & Identity Management",
+    "tldr": "Activity on ePHI systems must be logged and the logs actually reviewed.",
+    "standard": "HIPAA §164.312(b) and §164.308(a)(1)(ii)(D) | ISO 27001:2022 A.8.15 | NIST CSF 2.0 DE.CM-03",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement hardware, software, and/or procedural mechanisms that record and examine activity in information systems that contain or use electronic protected health information.",
+    "question": "Are access and activity on systems holding ePHI recorded, and who reviews those logs and how often?",
+    "actions": [
+      "Confirm audit logging is enabled on the EHR, databases, and servers that store ePHI",
+      "Ask for a recent log review report or ticket showing who reviewed what and when",
+      "Check logs are protected from tampering and retained for the period set by policy",
+      "Verify alerts exist for suspicious activity (e.g. viewing records of VIPs or family members, mass record access)",
+      "Enhancement: forward logs to a central monitoring system (SIEM)"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Without reviewed logs, a breach or snooping incident can go undetected for months, and the organization cannot prove what happened to regulators."
+  },
+  {
+    "id": 8,
+    "section": "Access Control & Identity Management",
+    "tldr": "Server rooms, network closets, and workstations must be physically protected.",
+    "standard": "HIPAA §164.310(a)(1) and §164.310(c) | ISO 27001:2022 A.7.2 | NIST CSF 2.0 PR.AA-06",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.310",
+    "quote": "Implement policies and procedures to limit physical access to its electronic information systems and the facility or facilities in which they are housed, while ensuring that properly authorized access is allowed.",
+    "question": "How is physical access to server rooms, network closets, and workstations controlled and recorded?",
+    "actions": [
+      "Inspect the server room and network closets: are doors locked, and is access badge-based or key-based?",
+      "Request the list of people with access and check it against current job needs",
+      "Confirm visitor and vendor access is logged and escorted",
+      "Check that workstations in public-facing areas are positioned or secured to prevent viewing or theft",
+      "Enhancement: add cameras or door alarms to critical rooms"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Physical access to servers or network equipment can bypass software protections entirely, and stolen devices are a recurring cause of reported breaches."
+  }
+]
