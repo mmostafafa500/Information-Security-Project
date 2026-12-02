@@ -1,1 +1,154 @@
-[]
+[
+  {
+    "id": 25,
+    "section": "Data Protection & Encryption",
+    "tldr": "ePHI must be encrypted at rest on servers, laptops, mobile devices, and backups.",
+    "standard": "HIPAA §164.312(a)(2)(iv) | ISO 27001:2022 A.8.24 | NIST CSF 2.0 PR.DS-01",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement a mechanism to encrypt and decrypt electronic protected health information.",
+    "question": "Is patient data encrypted where it is stored, including servers, laptops, phones, and backups?",
+    "actions": [
+      "Request the encryption policy and the list of systems and devices covered",
+      "Confirm laptops and mobile devices use full-disk encryption and can be remotely wiped",
+      "Check databases and backup media holding ePHI are encrypted",
+      "If encryption is not used somewhere, look for a written risk-based justification (addressable does not mean optional)"
+    ],
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Lost or stolen unencrypted devices are a common cause of reportable breaches, and encryption can remove the breach notification obligation."
+  },
+  {
+    "id": 26,
+    "section": "Data Protection & Encryption",
+    "tldr": "ePHI must be encrypted in transit over email, APIs, patient portals, and remote access.",
+    "standard": "HIPAA §164.312(e)(2)(ii) | ISO 27001:2022 A.8.24 | NIST CSF 2.0 PR.DS-02",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement a mechanism to encrypt electronic protected health information whenever deemed appropriate.",
+    "question": "Is patient data encrypted when sent over networks, including email, patient portals, APIs, and connections to other providers?",
+    "actions": [
+      "Confirm the patient portal and internal web applications use current TLS versions only",
+      "Check how staff send ePHI by email and whether encrypted email is available and used",
+      "Verify data exchanges with labs, insurers, and other hospitals use encrypted channels",
+      "Run a test scan of public web endpoints for weak or expired certificates"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Unencrypted transmissions can be intercepted, and email is the most common way ePHI leaves a hospital by mistake."
+  },
+  {
+    "id": 27,
+    "section": "Data Protection & Encryption",
+    "tldr": "Drives and media must be wiped or destroyed securely before disposal or reuse.",
+    "standard": "HIPAA §164.310(d)(2)(i) and (ii) | ISO 27001:2022 A.7.14",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.310",
+    "quote": "Implement policies and procedures to address the final disposition of electronic protected health information, and/or the hardware or electronic media on which it is stored.",
+    "question": "How are hard drives, USB sticks, printers, and other media wiped or destroyed before disposal or reuse?",
+    "actions": [
+      "Request the media disposal policy and check it names an approved wiping or destruction method",
+      "Ask for certificates of destruction from the last disposal or recycling vendor",
+      "Check that devices with storage (copiers, medical devices) are included in the process",
+      "Verify disposal is recorded against the asset inventory"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Discarded drives and copiers often still contain patient data, and improper disposal has led to several enforcement actions."
+  },
+  {
+    "id": 28,
+    "section": "Data Protection & Encryption",
+    "tldr": "Controls must protect ePHI from improper alteration or destruction.",
+    "standard": "HIPAA §164.312(c)(1) | NIST SP 800-66 Rev. 2",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+    "quote": "Implement policies and procedures to protect electronic protected health information from improper alteration or destruction.",
+    "question": "What controls prevent or detect improper changes or deletion of patient records?",
+    "actions": [
+      "Confirm EHR audit trails record who changed or deleted clinical data and when",
+      "Check that edit and delete rights are limited to authorized roles",
+      "Verify file integrity monitoring or checksums are used on critical systems and backups",
+      "Ask how corrections to records are made, so original entries are preserved"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "A changed allergy, dosage, or lab result can directly harm a patient, and ransomware may silently corrupt data before it encrypts it."
+  },
+  {
+    "id": 29,
+    "section": "Vendor & Supply Chain Risk",
+    "tldr": "A signed Business Associate Agreement must exist with every vendor touching ePHI.",
+    "standard": "HIPAA §164.308(b) and §164.314(a) | ISO 27001:2022 A.5.20",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "A covered entity may permit a business associate to create, receive, maintain, or transmit electronic protected health information on the covered entity's behalf only if the covered entity obtains satisfactory assurances, in accordance with § 164.314(a), that the business associate will appropriately safeguard the information.",
+    "question": "Is there a signed Business Associate Agreement with every vendor that can access or handle patient data?",
+    "actions": [
+      "Request a list of all vendors with ePHI access, including cloud, billing, transcription, and IT support providers",
+      "Sample 5 vendors and check each has a signed, current agreement",
+      "Confirm the agreement requires safeguards, breach reporting, and return or destruction of data",
+      "Verify the vendor list is reviewed when new vendors are onboarded"
+    ],
+    "risk": "High",
+    "urgency": "Immediate",
+    "urgencyRank": 1,
+    "justification": "Sharing patient data with a vendor that has no agreement is itself a HIPAA violation, and many breaches originate at business associates."
+  },
+  {
+    "id": 30,
+    "section": "Vendor & Supply Chain Risk",
+    "tldr": "Vendors must be security-assessed before onboarding.",
+    "standard": "ISO 27001:2022 A.5.19, A.5.21 | NIST CSF 2.0 GV.SC",
+    "link": "https://www.nist.gov/cyberframework",
+    "quote": "Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+    "question": "Is a vendor's security assessed before the organization signs a contract and gives them access?",
+    "actions": [
+      "Request the vendor security questionnaire or assessment procedure",
+      "Sample two recent vendors and check assessment results were recorded before approval",
+      "Confirm high-risk findings required fixes or a documented risk acceptance by management",
+      "Verify the vendor's own subcontractors are asked about"
+    ],
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "A weakness in a vendor becomes the hospital's weakness the moment the vendor connects to its systems or data."
+  },
+  {
+    "id": 31,
+    "section": "Vendor & Supply Chain Risk",
+    "tldr": "Vendors must be monitored after onboarding through reports and periodic reviews.",
+    "standard": "ISO 27001:2022 A.5.22 | NIST CSF 2.0 GV.SC",
+    "link": "https://www.nist.gov/cyberframework",
+    "quote": "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
+    "question": "How does the organization keep checking vendors' security after onboarding (audit reports, certifications, periodic reviews)?",
+    "actions": [
+      "Request the vendor review schedule and check high-risk vendors are reviewed at least yearly",
+      "Confirm current SOC 2, ISO 27001, or HITRUST reports are collected and read",
+      "Check that vendor incidents or changes in ownership trigger a review",
+      "Verify there is a named owner for each critical vendor"
+    ],
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "A vendor that was secure at signing may weaken over time, and one-time checks miss that."
+  },
+  {
+    "id": 32,
+    "section": "Vendor & Supply Chain Risk",
+    "tldr": "Vendors must report breaches within a defined time, and their access must end with the contract.",
+    "standard": "HIPAA §164.410 and §164.314(a)(2)(i)(C) | ISO 27001:2022 A.5.20",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+    "quote": "A business associate shall, following the discovery of a breach of unsecured protected health information, notify the covered entity of such breach.",
+    "question": "Must vendors report security incidents to you within a defined time, and is their access removed when the contract ends?",
+    "actions": [
+      "Check vendor agreements for a stated breach reporting deadline",
+      "Confirm there is a named contact at the hospital who receives vendor incident reports",
+      "Review the last two vendor contract endings and confirm accounts and VPN access were removed",
+      "Verify data return or destruction was confirmed in writing"
+    ],
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "The hospital's own notification clock can start when the vendor discovers a breach, so slow vendor reporting leaves little time to respond."
+  }
+]
