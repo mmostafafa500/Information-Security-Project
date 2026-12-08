@@ -1,1 +1,153 @@
-[]
+
+  {
+    "id": 17,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "A written incident response plan with named roles must exist.",
+    "standard": "HIPAA §164.308(a)(6)(i) | ISO 27001:2022 A.5.24 | NIST CSF 2.0 RS.MA-01",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Implement policies and procedures to address security incidents.",
+    "question": "Is there a documented incident response plan that names who does what when an incident happens?",
+    "actions": 
+      "Request the written plan and check it has roles, contact details, and escalation steps",
+      "Confirm it covers ransomware, lost devices, and unauthorized access to records",
+      "Verify the plan states when to involve legal counsel, the privacy officer, and law enforcement",
+      "Check the plan was reviewed or updated in the last 12 months"
+    ,
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Without a plan, hospitals lose hours deciding who is in charge while an attack spreads and patient care is disrupted."
+  },
+  {
+    "id": 18,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "The incident response plan must be tested, for example with a tabletop exercise.",
+    "standard": "HIPAA §164.308(a)(6)(ii) and §164.308(a)(8) | ISO 27001:2022 A.5.26",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Identify and respond to suspected or known security incidents; mitigate, to the extent practicable, harmful effects of security incidents that are known to the covered entity or business associate; and document security incidents and their outcomes.",
+    "question": "Has the incident response plan been tested in the last 12 months, and were lessons learned recorded?",
+    "actions": 
+      "Request the report of the last tabletop exercise or real incident review",
+      "Confirm clinical, IT, legal, and management staff took part",
+      "Check that findings turned into tracked improvement tasks",
+      "Verify security incidents and their outcomes are documented in a log"
+    ,
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Plans that were never practiced usually fail under pressure, and the Security Rule expects periodic evaluation."
+  },
+  {
+    "id": 19,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "A breach notification procedure must meet HIPAA deadlines.",
+    "standard": "HIPAA Breach Notification Rule §164.404, §164.408, §164.410",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D/section-164.404",
+    "quote": "Implementation specification: Timeliness of notification.  Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+    "question": "Does the organization have a procedure to notify patients, HHS, and (if needed) the media within HIPAA deadlines?",
+    "actions": 
+      "Request the written breach notification procedure and the person responsible for it",
+      "Check it explains how to decide whether an incident is a reportable breach (the risk assessment)",
+      "Verify deadlines in the procedure match the text of §164.404 and §164.408 (read them yourself on eCFR)",
+      "Confirm template notification letters exist and that breach records are kept"
+    ,
+    "risk": "High",
+    "urgency": "Immediate",
+    "urgencyRank": 1,
+    "justification": "Missing a notification deadline adds regulatory penalties on top of the breach itself and damages patient trust."
+  },
+  {
+    "id": 20,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "ePHI must be backed up regularly and the backups stored securely.",
+    "standard": "HIPAA §164.308(a)(7)(ii)(A) | ISO 27001:2022 A.8.13 | NIST CSF 2.0 PR.DS-11",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Establish and implement procedures to create and maintain retrievable exact copies of electronic protected health information.",
+    "question": "Are all systems holding ePHI backed up on a regular schedule, and where are the backups stored?",
+    "actions": 
+      "Request the backup schedule and confirm it covers the EHR, databases, file servers, and imaging systems",
+      "Check backups are encrypted and access to them is restricted",
+      "Review recent backup job logs for failures and how they were handled",
+      "Confirm backup frequency matches how much data loss the hospital can accept"
+    ,
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Backups are the main way to recover patient records after ransomware, hardware failure, or accidental deletion."
+  },
+  {
+    "id": 21,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "Restores must be tested, and at least one backup copy kept offline or immutable.",
+    "standard": "HIPAA §164.308(a)(7)(ii)(D) | ISO 27001:2022 A.8.13",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Implement procedures for periodic testing and revision of contingency plans.",
+    "question": "When was a restore last tested, and is at least one backup copy offline or immutable so ransomware cannot encrypt it?",
+    "actions": 
+      "Request the record of the last restore test, including time taken and result",
+      "Confirm at least one copy is offline, air-gapped, or immutable",
+      "Verify backup administrator accounts are separate from normal admin accounts and use MFA",
+      "Check restore tests are scheduled at least yearly"
+    ,
+    "risk": "High",
+    "urgency": "1-2 Weeks",
+    "urgencyRank": 2,
+    "justification": "Attackers target backups first, and untested backups often turn out to be unusable when needed."
+  },
+  {
+    "id": 22,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "A disaster recovery plan with recovery time targets must exist.",
+    "standard": "HIPAA §164.308(a)(7)(ii)(B) | ISO 27001:2022 A.5.30",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Establish (and implement as needed) procedures to restore any loss of data.",
+    "question": "Is there a disaster recovery plan with defined recovery time targets for critical systems?",
+    "actions": 
+      "Request the disaster recovery plan and check that recovery time and recovery point targets are written down",
+      "Confirm the plan covers loss of the data center, ransomware, and cloud outage",
+      "Verify the plan names who performs each recovery step and has up-to-date contact details",
+      "Check there is an alternate site or cloud environment to restore into"
+    ,
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "Clear recovery targets let hospital leadership know how long systems can be down before patient safety is affected."
+  },
+  {
+    "id": 23,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "Downtime procedures must let patient care continue when systems are down.",
+    "standard": "HIPAA §164.308(a)(7)(ii)(C) | ISO 27001:2022 A.5.29",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Establish (and implement as needed) procedures to enable continuation of critical business processes for protection of the security of electronic protected health information while operating in emergency mode.",
+    "question": "If the EHR is unavailable, are there downtime procedures (such as paper forms and read-only access) that staff know how to use?",
+    "actions": 
+      "Request the downtime procedure and check that paper forms and printed patient lists are available on each unit",
+      "Confirm there is a read-only copy of key patient data for use during outages",
+      "Ask when staff last practiced a downtime drill",
+      "Verify there is a process to enter paper records back into the EHR after recovery"
+    ,
+    "risk": "High",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "When systems go down, clinicians still need medication lists, allergies, and orders, and gaps here directly affect patient safety."
+  },
+  {
+    "id": 24,
+    "section": "Incident Response & Business Continuity",
+    "tldr": "Critical systems must be ranked so the most important are restored first.",
+    "standard": "HIPAA §164.308(a)(7)(ii)(E) | ISO 27001:2022 A.5.30",
+    "link": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308",
+    "quote": "Assess the relative criticality of specific applications and data in support of other contingency plan components.",
+    "question": "Has the organization ranked which systems must be restored first after an outage or attack?",
+    "actions": 
+      "Request the criticality analysis or business impact analysis document",
+      "Check that life-critical systems (EHR, lab, pharmacy, imaging) are ranked above administrative ones",
+      "Verify dependencies are identified (for example, the EHR needs authentication and network services first)",
+      "Confirm the ranking is reviewed at least yearly"
+    ,
+    "risk": "Medium",
+    "urgency": "1-3 Months",
+    "urgencyRank": 3,
+    "justification": "A restore order agreed in advance avoids wasting critical hours deciding priorities during a crisis."
+  }
