@@ -3,18 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Healthcare Cybersecurity Audit Checklist</title>
+  <title>Information Security Project</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Healthcare Cybersecurity Audit Checklist</h1>
+  <h1>Information Security Project</h1>
+
+  <div class="intro">
+    Audit checklist for a mid-sized hospital, based on the HIPAA Security Rule, NIST CSF 2.0, and ISO/IEC 27001.
+    Tick an item once the client confirms it is satisfied. Hover over a standard link to see the requirement text.
+  </div>
+
+  <div class="legend">
+    <span><span class="dot high"></span>High risk</span>
+    <span><span class="dot medium"></span>Medium risk</span>
+    <span><span class="dot low"></span>Low risk</span>
+  </div>
+
   <div class="controls">
     <label><input type="checkbox" id="hideDone"> Hide completed</label>
     <select id="domainFilter"><option value="">All domains</option></select>
     <button id="exportBtn">Show prioritized gaps</button>
+    <button id="printBtn">Print / Save as PDF</button>
+    <button id="resetBtn">Reset ticks</button>
   </div>
+
   <div id="progress"></div>
+  <div id="bar"><div></div></div>
   <div id="list"></div>
+
   <script src="app.js"></script>
 </body>
 </html>
